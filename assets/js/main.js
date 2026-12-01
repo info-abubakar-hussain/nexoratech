@@ -402,6 +402,7 @@
   }
 
   wireCarousel("#car-track", ".wcard", "#car-prev", "#car-next", "#dots", 3.5);
+  wireCarousel("#quote-track", ".quote", "#quote-prev", "#quote-next", "#quote-dots", 4);
   wireCarousel("#team-track", ".team-card", "#team-prev", "#team-next", "#team-dots");
 
   /* ---------- 8. lightbox ----------

@@ -1429,7 +1429,15 @@
           <p class="sec-dek rv" data-d="1">Trusted feedback from teams who needed fast execution, clear strategy, and
             product quality that actually holds up in use.</p>
         </div>
-        <ul class="quote-grid">
+        <div class="car rv" data-d="1" id="quote-car">
+          <button class="car-btn car-prev" id="quote-prev" type="button" aria-label="Previous testimonials">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-chev-left" />
+            </svg>
+          </button>
+
+          <ul class="quote-track car-track" id="quote-track" tabindex="0"
+            aria-label="Partner testimonials, scrollable">
           <li class="quote t-cyan rv">
             <p>“The team delivered a polished, conversion-focused digital experience that made our business easier to
               trust online. Their communication and attention to detail were excellent from start to finish.”</p>
@@ -1486,7 +1494,16 @@
               <span>Sales Manager</span>
             </div>
           </li>
-        </ul>
+          </ul>
+
+          <button class="car-btn car-next" id="quote-next" type="button" aria-label="Next testimonials">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-chev-right" />
+            </svg>
+          </button>
+
+          <div class="dots" id="quote-dots" role="group" aria-label="Choose testimonial"></div>
+        </div>
       </div>
     </section>
 
@@ -1512,31 +1529,10 @@
             <button class="hl-f" type="button" data-f="event" aria-pressed="false">Events</button>
             <button class="hl-f" type="button" data-f="release" aria-pressed="false">Releases</button>
           </div>
-          <p class="hl-count" id="hl-count" aria-live="polite">Showing all 6</p>
+          <p class="hl-count" id="hl-count" aria-live="polite">Showing all 5</p>
         </div>
 
         <ul class="hl-grid" id="hl-grid">
-          <li class="hl feature t-violet rv" data-k="event">
-            <button class="hl-shot" type="button" data-lb="assets/img/highlights/leap-stand.jpg"
-              data-title="Four days on the floor at LEAP 2025"
-              data-cap="LEAP 2025, Riyadh &middot; placeholder caption">
-              <img src="assets/img/highlights/leap-stand.jpg" width="1100" height="825" loading="lazy" decoding="async"
-                alt="Two people standing at the CodemityTech stand at LEAP 2025, one holding a laptop showing the words Let's build">
-              <span class="hl-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
-                  <use href="#i-search" />
-                </svg></span>
-            </button>
-            <div class="hl-meta">
-              <span class="hl-kind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-flag" />
-                </svg>Event</span>
-              <h3>Four days on the floor at LEAP 2025</h3>
-              <p>We took the stand to Riyadh with one thing to prove: the work speaks louder than the pitch. Hundreds of
-                conversations later, we are still following up.</p>
-              <span class="hl-when">February 2025 &middot; Riyadh</span>
-            </div>
-          </li>
-
           <li class="hl t-cyan rv" data-d="1" data-k="event">
             <button class="hl-shot" type="button" data-lb="assets/img/highlights/leap-demo.jpg"
               data-title="Live demos, on the hour" data-cap="LEAP 2025, Riyadh &middot; placeholder caption">
