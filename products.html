@@ -17,9 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script>
@@ -265,76 +263,51 @@
     </symbol>
   </svg>
 
-  <!-- Navigation -->
-  <header class="hdr" id="hdr">
-    <div class="wrap hdr-in">
-      <a class="brand" href="index.html#top" aria-label="CodemityTech — home">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <use href="#i-logo" />
-        </svg>
-        <span>
-          <span class="brand-name">Codemity</span>
-          <span class="brand-tag">CodemityTech.com</span>
-        </span>
-      </a>
+<header class="cmx-top" id="cmx-top">
+<nav class="cmx-cap" aria-label="Main">
+  <a class="cmx-lg" href="index.html#hero"><svg class="cmx-hex" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-logo" /></svg><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
+  <div class="cmx-links" id="cmx-links">
+    <span class="cmx-ind" aria-hidden="true"></span>
+    <a href="index.html#hero">Home</a>
+    <button class="cmx-dbtn" id="cmx-dbtn" aria-expanded="false" aria-controls="cmx-panel">Solutions <svg class="cmx-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button>
+    <a href="index.html#work">Work</a>
+    <a class="on" href="index.html#products">Products</a>
+    <a href="index.html#process">How We Work</a>
+    <a href="index.html#people">About Us</a>
+    <a href="index.html#results">Insights</a>
+  </div>
+  <button class="theme-btn cmx-tg" id="theme" aria-label="Switch colour theme">
+    <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon" /></svg>
+    <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun" /></svg>
+  </button>
+  <a class="cmx-cta" href="index.html#cta">Start a Project</a>
+  <button class="cmx-burger" id="cmx-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-          <use href="#i-menu" />
-        </svg>
-      </button>
+  <div class="cmx-panel" id="cmx-panel">
+    <a href="index.html#didconn"><span class="cmx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span><b>DiDconn</b><small>Digital identity</small></span></a>
+    <a href="index.html#highlights"><span class="cmx-ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><span><b>AI &amp; Intelligent Systems</b><small>Machine learning, automation</small></span></a>
+    <a href="index.html#didconn"><span class="cmx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span><b>Blockchain &amp; Web3</b><small>Identity, contracts, wallets</small></span></a>
+    <a href="index.html#products"><span class="cmx-ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Mobile &amp; Digital Products</b><small>Cross-platform apps</small></span></a>
+    <a href="index.html#berks"><span class="cmx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span><b>Enterprise Systems</b><small>ERP, POS, internal platforms</small></span></a>
+    <a href="index.html#work"><span class="cmx-ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span><span><b>Product Design</b><small>Research, UX and UI</small></span></a>
+  </div>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="index.html#top">Home</a></li>
-          <li class="nav-item" id="drop-item">
-            <a class="nav-link" href="index.html#solutions" id="drop-btn" aria-expanded="false" aria-controls="drop-menu">
-              Solutions
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-chev-down" />
-              </svg>
-            </a>
-            <div class="drop" id="drop-menu">
-              <a href="index.html#didconn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-fingerprint" />
-                </svg>DiDconn — Digital Identity</a>
-              <a href="index.html#highlights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-ai" />
-                </svg>AI &amp; Intelligent Systems</a>
-              <a href="index.html#didconn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-chain" />
-                </svg>Blockchain &amp; Web3</a>
-              <a href="index.html#products"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-mobile" />
-                </svg>Mobile &amp; Digital Products</a>
-              <a href="index.html#berks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-building" />
-                </svg>Enterprise Systems</a>
-              <a href="index.html#work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-brush" />
-                </svg>Product Design</a>
-            </div>
-          </li>
-          <li><a class="nav-link" href="index.html#work">Work</a></li>
-          <li><a class="nav-link active" href="products.html">Products</a></li>
-          <li><a class="nav-link" href="index.html#process">How We Work</a></li>
-          <li><a class="nav-link" href="index.html#people">About Us</a></li>
-          <li><a class="nav-link" href="index.html#highlights">Insights</a></li>
-        </ul>
-        <div class="nav-tools">
-          <button class="theme-btn" id="theme" aria-label="Switch colour theme">
-            <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-moon" />
-            </svg>
-            <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-sun" />
-            </svg>
-          </button>
-          <a class="btn btn-primary btn-sm" href="index.html#cta">Start a Project</a>
-        </div>
-      </nav>
+  <div class="cmx-sheet" id="cmx-sheet">
+    <a href="index.html#hero">Home</a>
+    <button type="button" class="cmx-sbtn" id="cmx-sbtn" aria-expanded="false" aria-controls="cmx-ssub">Solutions <svg class="cmx-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button>
+    <div class="cmx-ssub" id="cmx-ssub">
+      <a href="index.html#didconn">DiDconn <small>Digital identity</small></a>
+      <a href="index.html#highlights">AI &amp; Intelligent Systems <small>Machine learning, automation</small></a>
+      <a href="index.html#didconn">Blockchain &amp; Web3 <small>Identity, contracts, wallets</small></a>
+      <a href="index.html#products">Mobile &amp; Digital Products <small>Cross-platform apps</small></a>
+      <a href="index.html#berks">Enterprise Systems <small>ERP, POS, internal platforms</small></a>
+      <a href="index.html#work">Product Design <small>Research, UX and UI</small></a>
     </div>
-  </header>
+    <a href="index.html#work">Work</a><a href="index.html#products">Products</a><a href="index.html#process">How We Work</a><a href="index.html#people">About Us</a><a href="index.html#results">Insights</a>
+    <a class="cmx-cta" href="index.html#cta">Start a Project</a>
+  </div>
+</nav>
+</header>
 
   <main id="main">
     <!-- Products Showcase Hero -->
@@ -361,10 +334,10 @@
         <div class="hl-bar rv" data-d="2">
           <div class="hl-fs" role="group" aria-label="Filter products">
             <button class="pr-f" type="button" data-f="all" aria-pressed="true">All</button>
-            <button class="pr-f" type="button" data-f="mobile" aria-pressed="false">Mobile apps</button>
-            <button class="pr-f" type="button" data-f="enterprise" aria-pressed="false">Enterprise</button>
-            <button class="pr-f" type="button" data-f="iot" aria-pressed="false">IoT &amp; sensing</button>
-            <button class="pr-f" type="button" data-f="games" aria-pressed="false">Games</button>
+            <button class="pr-f" type="button" data-f="mobile" data-pcat="mobile" aria-pressed="false">Mobile apps</button>
+            <button class="pr-f" type="button" data-f="enterprise" data-pcat="enterprise" aria-pressed="false">Enterprise</button>
+            <button class="pr-f" type="button" data-f="iot" data-pcat="iot" aria-pressed="false">IoT &amp; sensing</button>
+            <button class="pr-f" type="button" data-f="games" data-pcat="games" aria-pressed="false">Games</button>
           </div>
           <p class="hl-count" id="pr-count" aria-live="polite">Showing all 12 products</p>
         </div>
@@ -372,7 +345,7 @@
         <!-- 12 Product Cards Grid -->
         <ul class="pr-grid" id="pr-grid">
           <!-- 1. LOU Schedule -->
-          <li class="pr t-cyan rv" data-k="mobile">
+          <li class="pr t-cyan rv" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-cyan" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-calendar" /></svg>
@@ -410,7 +383,7 @@
           </li>
 
           <!-- 2. LOU Service -->
-          <li class="pr t-teal rv" data-d="1" data-k="mobile">
+          <li class="pr t-teal rv" data-d="1" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-teal" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-user-check" /></svg>
@@ -447,7 +420,7 @@
           </li>
 
           <!-- 3. LOU POS 2.0 -->
-          <li class="pr t-violet rv" data-d="2" data-k="enterprise">
+          <li class="pr t-violet rv" data-d="2" data-k="enterprise" data-pcat="enterprise">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-violet" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-cart" /></svg>
@@ -485,7 +458,7 @@
           </li>
 
           <!-- 4. Spacecubed -->
-          <li class="pr t-blue rv" data-k="mobile">
+          <li class="pr t-blue rv" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-blue" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-building" /></svg>
@@ -523,7 +496,7 @@
           </li>
 
           <!-- 5. Aphasia -->
-          <li class="pr t-rose rv" data-d="1" data-k="mobile">
+          <li class="pr t-rose rv" data-d="1" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-rose" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-health" /></svg>
@@ -556,7 +529,7 @@
           </li>
 
           <!-- 6. AR Kiosk -->
-          <li class="pr t-amber rv" data-d="2" data-k="iot">
+          <li class="pr t-amber rv" data-d="2" data-k="iot" data-pcat="iot">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-amber" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-eye" /></svg>
@@ -582,7 +555,7 @@
           </li>
 
           <!-- 7. Jazz World -->
-          <li class="pr t-pink rv" data-k="enterprise">
+          <li class="pr t-pink rv" data-k="enterprise" data-pcat="enterprise">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-pink" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-signal" /></svg>
@@ -615,7 +588,7 @@
           </li>
 
           <!-- 8. iSpy Explore -->
-          <li class="pr t-green rv" data-d="1" data-k="games">
+          <li class="pr t-green rv" data-d="1" data-k="games" data-pcat="games">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-green" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-search" /></svg>
@@ -659,7 +632,7 @@
           </li>
 
           <!-- 9. Fleet Tracker -->
-          <li class="pr t-teal rv" data-d="2" data-k="iot">
+          <li class="pr t-teal rv" data-d="2" data-k="iot" data-pcat="iot">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-teal" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-pin" /></svg>
@@ -692,7 +665,7 @@
           </li>
 
           <!-- 10. SLAM Survey Tablet -->
-          <li class="pr t-violet rv" data-k="iot">
+          <li class="pr t-violet rv" data-k="iot" data-pcat="iot">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-violet" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-layers" /></svg>
@@ -724,7 +697,7 @@
           </li>
 
           <!-- 11. LOTR Aragorn's Quest -->
-          <li class="pr t-amber rv" data-d="1" data-k="games">
+          <li class="pr t-amber rv" data-d="1" data-k="games" data-pcat="games">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-amber" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-play" /></svg>
@@ -757,7 +730,7 @@
           </li>
 
           <!-- 12. Art Academy -->
-          <li class="pr t-cyan rv" data-d="2" data-k="games">
+          <li class="pr t-cyan rv" data-d="2" data-k="games" data-pcat="games">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-cyan" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24"><use href="#i-brush" /></svg>
@@ -903,6 +876,51 @@
   </button>
 
   <script src="assets/js/main.js"></script>
+<script>
+(function(){
+  var top=document.getElementById('cmx-top'),cap=top.querySelector('.cmx-cap'),links=document.getElementById('cmx-links'),ind=links.querySelector('.cmx-ind');
+  var items=[].slice.call(links.children).filter(function(e){return e!==ind});
+  function move(el){ind.style.opacity=1;ind.style.width=el.offsetWidth+'px';ind.style.transform='translateX('+el.offsetLeft+'px)'}
+  function act(){return links.querySelector('.on')||items[0]}
+  function setOn(el){var c=links.querySelector('.on');if(c===el)return;if(c)c.classList.remove('on');el.classList.add('on');move(el)}
+  items.forEach(function(el){el.addEventListener('mouseenter',function(){move(el)});el.addEventListener('focus',function(){move(el)})});
+  links.addEventListener('mouseleave',function(){move(act())});
+  window.addEventListener('resize',function(){move(act())});
+  window.addEventListener('load',function(){move(act())});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){move(act())});
+  setTimeout(function(){move(act())},80);
+
+  var map=[].slice.call(cap.querySelectorAll('[data-spy]')).map(function(el){return{el:el,sec:document.getElementById(el.getAttribute('data-spy'))}}).filter(function(m){return m.sec});
+  function y(){return window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0}
+  function upd(){
+    top.classList.toggle('scrolled',y()>24);
+    var cur=null,best=-1e9;map.forEach(function(m){var t=m.sec.getBoundingClientRect().top;if(t<160&&t>best){best=t;cur=m}});
+    if(cur)setOn(cur.el);
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('scroll',upd,{passive:true,capture:true});
+  upd();
+
+  var btn=document.getElementById('cmx-dbtn'),panel=document.getElementById('cmx-panel'),t;
+  function dd(o){panel.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+  btn.addEventListener('click',function(){dd(!panel.classList.contains('open'))});
+  btn.addEventListener('mouseenter',function(){clearTimeout(t);if(matchMedia('(hover:hover)').matches)dd(true)});
+  btn.addEventListener('mouseleave',function(){t=setTimeout(function(){dd(false)},140)});
+  panel.addEventListener('mouseenter',function(){clearTimeout(t)});
+  panel.addEventListener('mouseleave',function(){t=setTimeout(function(){dd(false)},140)});
+  items.forEach(function(el){if(el!==btn)el.addEventListener('mouseenter',function(){clearTimeout(t);dd(false)})});
+  cap.querySelectorAll('.cmx-tg, .cmx-cta, .cmx-lg').forEach(function(el){el.addEventListener('mouseenter',function(){clearTimeout(t);dd(false)})});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))dd(false)});
+
+  var bg=document.getElementById('cmx-burger'),sh=document.getElementById('cmx-sheet'),sb=document.getElementById('cmx-sbtn'),ss=document.getElementById('cmx-ssub');
+  function ms(o){sh.classList.toggle('open',o);bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);if(!o&&sb&&ss){ss.classList.remove('open');sb.setAttribute('aria-expanded','false')}}
+  bg.addEventListener('click',function(){ms(!sh.classList.contains('open'))});
+  if(sb&&ss)sb.addEventListener('click',function(){var o=!ss.classList.contains('open');ss.classList.toggle('open',o);sb.setAttribute('aria-expanded',o)});
+  sh.addEventListener('click',function(e){if(e.target.closest('a'))ms(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd(false);ms(false)}});
+  document.addEventListener('click',function(e){if(!cap.contains(e.target)){dd(false);ms(false)}});
+})();
+</script>
 </body>
 
 </html>
