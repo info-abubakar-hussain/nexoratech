@@ -27,30 +27,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 4. theme ---------- */
-  var themeBtn = $("#theme");
-  function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-  function applyTheme(t) {
-    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
-    else document.documentElement.removeAttribute("data-theme");
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "light" ? "#F7F5FF" : "#07050F");
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
-      themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
-    }
-  }
-  applyTheme(currentTheme());
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = currentTheme() === "light" ? "dark" : "light";
-      applyTheme(next);
-      try { localStorage.setItem("codemity-theme", next); } catch (e) { }
-    });
-  }
-
   /* ---------- 4b. hero landing animation ---------- */
   function triggerHeroLanding() {
     requestAnimationFrame(function () {
