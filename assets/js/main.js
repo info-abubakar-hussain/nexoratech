@@ -9,141 +9,23 @@
 
   var mq = window.matchMedia;
   var reduce = mq && mq("(prefers-reduced-motion:reduce)").matches;
-  var isMobileNav = function () { return mq && mq("(max-width:1180px)").matches; };
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- 1. header state, back-to-top, scrollspy ---------- */
-  var hdr = $("#hdr");
+  /* ---------- 1. back-to-top ---------- */
   var toTop = $("#to-top");
-  var spyLinks = $$(".nav-link[data-spy]");
-  var spyTargets = spyLinks
-    .map(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.charAt(0) !== "#") return null;
-      try { return { a: a, el: $(href) }; } catch (e) { return null; }
-    })
-    .filter(function (o) { return o && o.el; });
-
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       var y = window.scrollY || window.pageYOffset;
-      if (hdr) hdr.classList.toggle("scrolled", y > 20);
       if (toTop) toTop.classList.toggle("show", y > 620);
-
-      if (spyTargets.length) {
-        var probe = y + 150;
-        /* Pick the lowest section that has already passed the probe. Written as
-           a max rather than "last one in the list" on purpose: the nav order
-           and the document order are not the same (Insights sits above How We
-           Work on the page but below it in the menu), so relying on the order
-           of the links would highlight the wrong item. */
-        var cur = null, best = -1;
-        spyTargets.forEach(function (o) {
-          var top = o.el.offsetTop;
-          if (top <= probe && top > best) { best = top; cur = o; }
-        });
-        spyLinks.forEach(function (a) { a.classList.remove("active"); });
-        if (cur) cur.a.classList.add("active");
-      }
       ticking = false;
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------- 2. mobile drawer ---------- */
-  var burger = $("#burger");
-  var nav = $("#nav");
-  function setBurger(open) {
-    if (!burger || !nav) return;
-    nav.classList.toggle("open", open);
-    document.body.classList.toggle("nav-open", open);
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    var use = burger.querySelector("use");
-    if (use) use.setAttribute("href", open ? "#i-close" : "#i-menu");
-  }
-  if (burger && nav) {
-    burger.addEventListener("click", function () {
-      setBurger(!nav.classList.contains("open"));
-    });
-    nav.addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest("a") : null;
-      /* the Solutions parent toggles its submenu on mobile instead of closing the drawer */
-      if (a && a.id !== "drop-btn" && isMobileNav()) setBurger(false);
-    });
-  }
-
-  /* ---------- 3. solutions dropdown ---------- */
-  var dropItem = $("#drop-item");
-  var dropBtn = $("#drop-btn");
-  function setDrop(open) {
-    if (!dropItem || !dropBtn) return;
-    dropItem.classList.toggle("open", open);
-    dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  if (dropItem && dropBtn) {
-    dropBtn.addEventListener("click", function (e) {
-      /* on mobile the label is a disclosure toggle; on desktop it still links to the section */
-      if (isMobileNav()) {
-        e.preventDefault();
-        setDrop(!dropItem.classList.contains("open"));
-      } else {
-        setDrop(false);
-      }
-    });
-    dropItem.addEventListener("mouseenter", function () { if (!isMobileNav()) setDrop(true); });
-    dropItem.addEventListener("mouseleave", function () { if (!isMobileNav()) setDrop(false); });
-    dropItem.addEventListener("focusin", function () { if (!isMobileNav()) setDrop(true); });
-    dropItem.addEventListener("focusout", function (e) {
-      if (!isMobileNav() && !dropItem.contains(e.relatedTarget)) setDrop(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        setDrop(false);
-        if (nav && nav.classList.contains("open")) { setBurger(false); burger.focus(); }
-      }
-    });
-    document.addEventListener("click", function (e) {
-      if (!isMobileNav() && !dropItem.contains(e.target)) setDrop(false);
-    });
-  }
-
-  /* ---------- 3b. close dropdown & mobile menu on dropdown link click ---------- */
-  $$("#drop-menu a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setDrop(false);
-      if (isMobileNav() && nav && nav.classList.contains("open")) setBurger(false);
-    });
-  });
-
-  /* ---------- 4. theme ---------- */
-  var themeBtn = $("#theme");
-  function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-  function applyTheme(t) {
-    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
-    else document.documentElement.removeAttribute("data-theme");
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "light" ? "#F7F5FF" : "#07050F");
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
-      themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
-    }
-  }
-  applyTheme(currentTheme());
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = currentTheme() === "light" ? "dark" : "light";
-      applyTheme(next);
-      try { localStorage.setItem("codemity-theme", next); } catch (e) { }
-    });
-  }
 
   /* ---------- 4b. hero landing animation ---------- */
   function triggerHeroLanding() {
@@ -248,6 +130,7 @@
     var index = 0;
     var autoplayMs = typeof autoplaySeconds === "number" ? autoplaySeconds * 1000 : 0;
     var autoplayId = null;
+    var inView = false;
 
     function cardStep() {
       if (cards.length < 2) return track.clientWidth;
@@ -274,7 +157,7 @@
       }
     }
     function startAutoplay() {
-      if (!autoplayMs || reduce || !cards.length || cards.length < 2) return;
+      if (!autoplayMs || reduce || !inView || !cards.length || cards.length < 2) return;
       stopAutoplay();
       autoplayId = setInterval(function () {
         var nextIndex = index >= maxIndex() ? 0 : index + 1;
@@ -398,10 +281,23 @@
       }, 160);
     });
     sync();
-    startAutoplay();
+    if ("IntersectionObserver" in window && autoplayMs) {
+      var vo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          inView = en.isIntersecting;
+          if (inView) startAutoplay();
+          else stopAutoplay();
+        });
+      }, { threshold: 0.2 });
+      vo.observe(track);
+    } else {
+      inView = true;
+      startAutoplay();
+    }
   }
 
   wireCarousel("#car-track", ".wcard", "#car-prev", "#car-next", "#dots", 3.5);
+  wireCarousel("#quote-track", ".quote", "#quote-prev", "#quote-next", "#quote-dots", 4);
   wireCarousel("#team-track", ".team-card", "#team-prev", "#team-next", "#team-dots");
 
   /* ---------- 8. lightbox ----------

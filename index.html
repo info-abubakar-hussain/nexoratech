@@ -17,16 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>
-    /* Applied before first paint so a saved light theme never flashes dark. */
-    try {
-      var t = localStorage.getItem("codemity-theme") || localStorage.getItem("nexora-theme");
-      if (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme:light)").matches) t = "light";
-      if (t === "light") document.documentElement.setAttribute("data-theme", "light");
-    } catch (e) { }
-  </script>
 </head>
 
 <body id="top">
@@ -300,189 +292,87 @@
     </symbol>
   </svg>
 
-  <header class="hdr" id="hdr">
-    <div class="wrap hdr-in">
-      <a class="brand" href="#top" aria-label="CodemityTech — home">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+  <header class="cmx-top" id="cmx-top">
+    <nav class="cmx-cap" aria-label="Main">
+      <a class="cmx-lg" href="#hero"><svg class="cmx-hex" viewBox="0 0 40 40" aria-hidden="true">
           <use href="#i-logo" />
-        </svg>
-        <span>
-          <span class="brand-name">Codemity</span>
-          <span class="brand-tag">CodemityTech.com</span>
-        </span>
-      </a>
+        </svg><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
+      <div class="cmx-links" id="cmx-links">
+        <span class="cmx-ind" aria-hidden="true"></span>
+        <a class="on" href="#hero" data-spy="hero">Home</a>
+        <button class="cmx-dbtn" id="cmx-dbtn" aria-expanded="false" aria-controls="cmx-panel"
+          data-spy="solutions">Solutions <svg class="cmx-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round">
+            <path d="M1.5 3.5l3.5 3.5 3.5-3.5" />
+          </svg></button>
+        <a href="#work" data-spy="work">Work</a>
+        <a href="#products" data-spy="products">Products</a>
+        <a href="#process" data-spy="process">How We Work</a>
+        <a href="#people" data-spy="people">About Us</a>
+        <a href="#results" data-spy="results">Insights</a>
+      </div>
+      <a class="cmx-cta" href="#cta">Start a Project</a>
+      <button class="cmx-burger" id="cmx-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-          <use href="#i-menu" />
-        </svg>
-      </button>
+      <div class="cmx-panel" id="cmx-panel">
+        <a href="#didconn"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+            </svg></span><span><b>DiDconn</b><small>Digital identity</small></span></a>
+        <a href="#highlights"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" />
+            </svg></span><span><b>AI &amp; Intelligent Systems</b><small>Machine learning, automation</small></span></a>
+        <a href="#didconn"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" />
+            </svg></span><span><b>Blockchain &amp; Web3</b><small>Identity, contracts, wallets</small></span></a>
+        <a href="#products"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <rect x="7" y="3" width="10" height="18" rx="2.5" />
+              <path d="M11 18h2" />
+            </svg></span><span><b>Mobile &amp; Digital Products</b><small>Cross-platform apps</small></span></a>
+        <a href="#berks"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
+            </svg></span><span><b>Enterprise Systems</b><small>ERP, POS, internal platforms</small></span></a>
+        <a href="#work"><span class="cmx-ic"><svg viewBox="0 0 24 24">
+              <path d="M4 20l4-1 11-11-3-3L5 16z" />
+            </svg></span><span><b>Product Design</b><small>Research, UX and UI</small></span></a>
+      </div>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <ul class="nav-list">
-          <li><a class="nav-link active" href="#top" data-spy>Home</a></li>
-          <li class="nav-item" id="drop-item">
-            <a class="nav-link" href="#solutions" id="drop-btn" aria-expanded="false" aria-controls="drop-menu"
-              data-spy>
-              Solutions
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-chev-down" />
-              </svg>
-            </a>
-            <div class="drop" id="drop-menu">
-              <a href="#didconn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-fingerprint" />
-                </svg>DiDconn — Digital Identity</a>
-              <a href="#highlights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-ai" />
-                </svg>AI &amp; Intelligent Systems</a>
-              <a href="#didconn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-chain" />
-                </svg>Blockchain &amp; Web3</a>
-              <a href="#products"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-mobile" />
-                </svg>Mobile &amp; Digital Products</a>
-              <a href="#berks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-building" />
-                </svg>Enterprise Systems</a>
-              <a href="#work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-brush" />
-                </svg>Product Design</a>
-            </div>
-          </li>
-          <li><a class="nav-link" href="#work" data-spy>Work</a></li>
-          <!-- was a second "Expertise" link pointing at #solutions, i.e. the same
-             target as the Solutions parent above it. Repointed to the products
-             section, which had no route into it. -->
-          <li><a class="nav-link" href="#products" data-spy>Products</a></li>
-          <li><a class="nav-link" href="#process" data-spy>How We Work</a></li>
-          <li><a class="nav-link" href="#people" data-spy>About Us</a></li>
-          <li><a class="nav-link" href="#highlights" data-spy>Insights</a></li>
-        </ul>
-        <div class="nav-tools">
-          <button class="theme-btn" id="theme" aria-label="Switch colour theme">
-            <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-moon" />
-            </svg>
-            <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-sun" />
-            </svg>
-          </button>
-          <a class="btn btn-primary btn-sm" href="#cta">Start a Project</a>
+      <div class="cmx-sheet" id="cmx-sheet">
+        <a href="#hero">Home</a>
+        <button type="button" class="cmx-sbtn" id="cmx-sbtn" aria-expanded="false" aria-controls="cmx-ssub">Solutions
+          <svg class="cmx-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round">
+            <path d="M1.5 3.5l3.5 3.5 3.5-3.5" />
+          </svg></button>
+        <div class="cmx-ssub" id="cmx-ssub">
+          <a href="#didconn">DiDconn <small>Digital identity</small></a>
+          <a href="#highlights">AI &amp; Intelligent Systems <small>Machine learning, automation</small></a>
+          <a href="#didconn">Blockchain &amp; Web3 <small>Identity, contracts, wallets</small></a>
+          <a href="#products">Mobile &amp; Digital Products <small>Cross-platform apps</small></a>
+          <a href="#berks">Enterprise Systems <small>ERP, POS, internal platforms</small></a>
+          <a href="#work">Product Design <small>Research, UX and UI</small></a>
         </div>
-      </nav>
-    </div>
+        <a href="#work">Work</a><a href="#products">Products</a><a href="#process">How We Work</a><a
+          href="#people">About Us</a><a href="#results">Insights</a>
+        <a class="cmx-cta" href="#cta">Start a Project</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
 
     <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <span class="pill"><span class="dot"></span>AI · Blockchain · Mobile · Cloud</span>
-          <h1>We Build Intelligent <span class="grad">Digital Products</span> That Drive <span class="grad">Real
-              Impact</span></h1>
-          <p class="hero-sub">CodemityTech is a team of technology leaders, engineers, and designers crafting
-            AI-powered,
-            blockchain-driven, and scalable digital solutions for startups and enterprises.</p>
-          <div class="hero-btns">
-            <a class="btn btn-primary" href="#cta">Start Your Project
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-arrow-right" />
-              </svg>
-            </a>
-            <a class="btn btn-ghost btn-play" href="#work">
-              <span class="pb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-play" />
-                </svg></span>
-              Explore Our Work
-            </a>
-          </div>
-        </div>
-
-        <!-- signature graphic: six disciplines chained around one core.
-         Pure SVG + CSS, no image file. Every travelling light is a dash
-         sweeping a path whose pathLength is normalised here (600 for the
-         loop, 100 for each spoke) so one keyframe can drive them all. -->
-        <div class="art">
-          <div class="art-panel" aria-hidden="true">
-            <svg class="art-svg" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid meet">
-              <!-- the chain -->
-              <path class="chain-base" d="M260 112 388 186 388 334 260 408 132 334 132 186Z" />
-              <path class="chain-run" pathLength="600" d="M260 112 388 186 388 334 260 408 132 334 132 186Z" />
-
-              <!-- spokes into the core, and the packets that run along them -->
-              <g>
-                <path class="spoke" d="M260 142 260 202" />
-                <path class="spoke" d="M362 201 310 231" />
-                <path class="spoke" d="M362 319 310 289" />
-                <path class="spoke" d="M260 378 260 318" />
-                <path class="spoke" d="M158 319 210 289" />
-                <path class="spoke" d="M158 201 210 231" />
-              </g>
-              <g>
-                <path class="feed" pathLength="100" d="M260 142 260 202" />
-                <path class="feed" pathLength="100" d="M362 201 310 231" />
-                <path class="feed" pathLength="100" d="M362 319 310 289" />
-                <path class="feed" pathLength="100" d="M260 378 260 318" />
-                <path class="feed" pathLength="100" d="M158 319 210 289" />
-                <path class="feed" pathLength="100" d="M158 201 210 231" />
-              </g>
-
-              <!-- the core -->
-              <circle class="core-glow" cx="260" cy="260" r="104" fill="url(#cg)" opacity=".22" />
-              <g class="core">
-                <polygon points="260,206 307,233 307,287 260,314 213,287 213,233" fill="url(#bm)" opacity=".95" />
-                <polygon points="260,206 307,233 307,287 260,314 213,287 213,233" fill="none" stroke="#EDE9FE"
-                  stroke-width="1.4" opacity=".8" />
-                <!-- CM monogram — Codemity -->
-                <path class="core-mark" d="M254 234c-16.5 0-27 11.5-27 26s10.5 26 27 26" />
-                <path class="core-mark" d="M263 286V234l13 28 13-28v52" />
-              </g>
-
-              <!-- the disciplines, one per vertex -->
-              <g>
-                <g class="nodeg t-rose" transform="translate(260 112)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-ai" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="0" y="-46" text-anchor="middle">AI</text>
-                </g>
-                <g class="nodeg t-violet" transform="translate(388 186)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-chain" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="10" y="-46" text-anchor="middle">Blockchain</text>
-                </g>
-                <g class="nodeg t-cyan" transform="translate(388 334)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-mobile" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="10" y="54" text-anchor="middle">Mobile</text>
-                </g>
-                <g class="nodeg t-blue" transform="translate(260 408)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-globe" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="0" y="54" text-anchor="middle">Web</text>
-                </g>
-                <g class="nodeg t-teal" transform="translate(132 334)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-cloud" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="-10" y="54" text-anchor="middle">Cloud</text>
-                </g>
-                <g class="nodeg t-amber" transform="translate(132 186)">
-                  <circle class="nhalo" r="26" />
-                  <polygon class="nhex" points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" />
-                  <use class="nico" href="#i-layers" x="-13" y="-13" width="26" height="26" />
-                  <text class="nlab" x="-10" y="-46" text-anchor="middle">Data</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-          <div class="art-plinth" aria-hidden="true"></div>
+    <section class="hero" id="hero">
+      <div class="wrap hero-center">
+        <h1 class="hero-hh">
+          <span class="hero-ln" style="--i:0"><span>We Build Intelligent</span></span>
+          <span class="hero-ln" style="--i:1"><span><span class="gt">Digital Products</span> That</span></span>
+          <span class="hero-ln" style="--i:2"><span>Drive <span class="gt">Real Impact</span></span></span>
+        </h1>
+        <p class="hero-sub">CodemityTech is a team of technology leaders, engineers and designers crafting AI-powered,
+          blockchain-driven and scalable digital solutions for startups and enterprises.</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#cta">Start Your Project &rarr;</a>
+          <a class="btn btn-ghost" href="#work">Explore Our Work</a>
         </div>
       </div>
     </section>
@@ -1102,58 +992,69 @@
             <div class="spot-media">
               <div class="didconn-carousel" aria-label="DiDconn product screenshots">
                 <div class="didconn-track">
-                  <div class="didconn-slide active" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-01-intro.jpg"
+                  <div class="didconn-slide active" data-lb-group="didconn"
+                    data-lb="assets/img/didconn/didconn-01-intro.jpg"
                     data-title="DiDconn — Decentralized Identity and Blockchain-Powered Communication You Can Trust"
                     data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-01-intro.jpg" loading="lazy" decoding="async"
                       alt="DiDconn — Decentralized Identity and Blockchain-Powered Communication You Can Trust">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 1">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
-                  <div class="didconn-slide" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-02-verified.jpg"
-                    data-title="Verified Business and Government Profiles"
-                    data-cap="DiDconn product screenshot">
+                  <div class="didconn-slide" data-lb-group="didconn"
+                    data-lb="assets/img/didconn/didconn-02-verified.jpg"
+                    data-title="Verified Business and Government Profiles" data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-02-verified.jpg" loading="lazy" decoding="async"
                       alt="Verified Business and Government Profiles — Connect, chat, and engage with verified businesses and governments">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 2">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
                   <div class="didconn-slide" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-03-calling.jpg"
-                    data-title="Closer Than Ever"
-                    data-cap="DiDconn product screenshot">
+                    data-title="Closer Than Ever" data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-03-calling.jpg" loading="lazy" decoding="async"
                       alt="Closer Than Ever — Talk and connect through audio or video calls">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 3">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
-                  <div class="didconn-slide" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-04-messaging.png"
-                    data-title="Talk Anytime"
+                  <div class="didconn-slide" data-lb-group="didconn"
+                    data-lb="assets/img/didconn/didconn-04-messaging.png" data-title="Talk Anytime"
                     data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-04-messaging.png" loading="lazy" decoding="async"
                       alt="Talk Anytime — Start conversations and stay connected in real time">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 4">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
                   <div class="didconn-slide" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-05-support.jpg"
-                    data-title="Get Help Anytime"
-                    data-cap="DiDconn product screenshot">
+                    data-title="Get Help Anytime" data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-05-support.jpg" loading="lazy" decoding="async"
                       alt="Get Help Anytime — Contact support and resolve your queries easily">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 5">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
-                  <div class="didconn-slide" data-lb-group="didconn" data-lb="assets/img/didconn/didconn-06-security.jpg"
-                    data-title="Security You Control"
+                  <div class="didconn-slide" data-lb-group="didconn"
+                    data-lb="assets/img/didconn/didconn-06-security.jpg" data-title="Security You Control"
                     data-cap="DiDconn product screenshot">
                     <img src="assets/img/didconn/didconn-06-security.jpg" loading="lazy" decoding="async"
                       alt="Security You Control — Manage, store, and access your verified documents with confidence">
                     <button class="hl-zoom didconn-zoom" type="button" aria-label="Enlarge screenshot 6">
-                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
                     </button>
                   </div>
                 </div>
@@ -1274,7 +1175,7 @@
           on-device ML health apps.</p>
 
         <ul class="pr-grid" id="pr-grid">
-          <li class="pr t-cyan rv" data-k="mobile">
+          <li class="pr t-cyan rv" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-cyan" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24">
@@ -1321,7 +1222,7 @@
             </div>
           </li>
 
-          <li class="pr t-blue rv" data-d="1" data-k="mobile">
+          <li class="pr t-blue rv" data-d="1" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-blue" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24">
@@ -1368,7 +1269,7 @@
             </div>
           </li>
 
-          <li class="pr t-rose rv" data-d="2" data-k="mobile">
+          <li class="pr t-rose rv" data-d="2" data-k="mobile" data-pcat="mobile">
             <div class="pr-top">
               <div class="pr-app-icon pr-icon-rose" aria-hidden="true">
                 <svg class="ic" viewBox="0 0 24 24">
@@ -1429,64 +1330,82 @@
           <p class="sec-dek rv" data-d="1">Trusted feedback from teams who needed fast execution, clear strategy, and
             product quality that actually holds up in use.</p>
         </div>
-        <ul class="quote-grid">
-          <li class="quote t-cyan rv">
-            <p>“The team delivered a polished, conversion-focused digital experience that made our business easier to
-              trust online. Their communication and attention to detail were excellent from start to finish.”</p>
-            <div class="quote-who">
-              <strong>Berks Insulation</strong>
-              <span>Marketing Manager</span>
-            </div>
-          </li>
-          <li class="quote t-violet rv" data-d="1">
-            <p>“Penglong needed a better digital presence that matched the quality of the guest experience. The result
-              felt premium, modern, and easy for customers to use.”</p>
-            <div class="quote-who">
-              <strong>Penglong</strong>
-              <span>Sales &amp; Marketing Manager</span>
-            </div>
-          </li>
-          <li class="quote t-amber rv" data-d="2">
-            <p>“MEDSOFT wanted a product that could scale with real operational complexity, and the team understood that
-              challenge immediately. They built something practical and dependable.”</p>
-            <div class="quote-who">
-              <strong>MEDSOFT</strong>
-              <span>Product Owner</span>
-            </div>
-          </li>
-          <li class="quote t-blue rv" data-d="3">
-            <p>“aCart needed a marketplace experience that felt native, clean, and believable for buyers and sellers.
-              The final product gave us the confidence to move faster into market.”</p>
-            <div class="quote-who">
-              <strong>aCart</strong>
-              <span>Business Development Manager</span>
-            </div>
-          </li>
-          <li class="quote t-teal rv" data-d="4">
-            <p>“iSpy Explore required a smooth app experience that could handle real-world usage without friction. The
-              team brought clarity, speed, and a strong product mindset.”</p>
-            <div class="quote-who">
-              <strong>iSpy</strong>
-              <span>Product Owner</span>
-            </div>
-          </li>
-          <li class="quote t-rose rv" data-d="5">
-            <p>“The product work was structured, transparent, and grounded in what users actually needed. We saw a clear
-              improvement in usability and confidence in the brand.”</p>
-            <div class="quote-who">
-              <strong>DiDconn</strong>
-              <span>Product Owner</span>
-            </div>
-          </li>
-          <li class="quote t-green rv" data-d="6">
-            <p>“They were proactive about simplifying the experience while keeping the business model intact. The
-              outcome felt thoughtful, polished, and ready for launch.”</p>
-            <div class="quote-who">
-              <strong>Eezly</strong>
-              <span>Sales Manager</span>
-            </div>
-          </li>
-        </ul>
+        <div class="car rv" data-d="1" id="quote-car">
+          <button class="car-btn car-prev" id="quote-prev" type="button" aria-label="Previous testimonials">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-chev-left" />
+            </svg>
+          </button>
+
+          <ul class="quote-track car-track" id="quote-track" tabindex="0" aria-label="Partner testimonials, scrollable">
+            <li class="quote t-cyan rv">
+              <p>“The team delivered a polished, conversion-focused digital experience that made our business easier to
+                trust online. Their communication and attention to detail were excellent from start to finish.”</p>
+              <div class="quote-who">
+                <strong>Berks Insulation</strong>
+                <span>Marketing Manager</span>
+              </div>
+            </li>
+            <li class="quote t-violet rv" data-d="1">
+              <p>“Penglong needed a better digital presence that matched the quality of the guest experience. The result
+                felt premium, modern, and easy for customers to use.”</p>
+              <div class="quote-who">
+                <strong>Penglong</strong>
+                <span>Sales &amp; Marketing Manager</span>
+              </div>
+            </li>
+            <li class="quote t-amber rv" data-d="2">
+              <p>“MEDSOFT wanted a product that could scale with real operational complexity, and the team understood
+                that
+                challenge immediately. They built something practical and dependable.”</p>
+              <div class="quote-who">
+                <strong>MEDSOFT</strong>
+                <span>Product Owner</span>
+              </div>
+            </li>
+            <li class="quote t-blue rv" data-d="3">
+              <p>“aCart needed a marketplace experience that felt native, clean, and believable for buyers and sellers.
+                The final product gave us the confidence to move faster into market.”</p>
+              <div class="quote-who">
+                <strong>aCart</strong>
+                <span>Business Development Manager</span>
+              </div>
+            </li>
+            <li class="quote t-teal rv" data-d="4">
+              <p>“iSpy Explore required a smooth app experience that could handle real-world usage without friction. The
+                team brought clarity, speed, and a strong product mindset.”</p>
+              <div class="quote-who">
+                <strong>iSpy</strong>
+                <span>Product Owner</span>
+              </div>
+            </li>
+            <li class="quote t-rose rv" data-d="5">
+              <p>“The product work was structured, transparent, and grounded in what users actually needed. We saw a
+                clear
+                improvement in usability and confidence in the brand.”</p>
+              <div class="quote-who">
+                <strong>DiDconn</strong>
+                <span>Product Owner</span>
+              </div>
+            </li>
+            <li class="quote t-green rv" data-d="6">
+              <p>“They were proactive about simplifying the experience while keeping the business model intact. The
+                outcome felt thoughtful, polished, and ready for launch.”</p>
+              <div class="quote-who">
+                <strong>Eezly</strong>
+                <span>Sales Manager</span>
+              </div>
+            </li>
+          </ul>
+
+          <button class="car-btn car-next" id="quote-next" type="button" aria-label="Next testimonials">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-chev-right" />
+            </svg>
+          </button>
+
+          <div class="dots" id="quote-dots" role="group" aria-label="Choose testimonial"></div>
+        </div>
       </div>
     </section>
 
@@ -1512,31 +1431,10 @@
             <button class="hl-f" type="button" data-f="event" aria-pressed="false">Events</button>
             <button class="hl-f" type="button" data-f="release" aria-pressed="false">Releases</button>
           </div>
-          <p class="hl-count" id="hl-count" aria-live="polite">Showing all 6</p>
+          <p class="hl-count" id="hl-count" aria-live="polite">Showing all 5</p>
         </div>
 
         <ul class="hl-grid" id="hl-grid">
-          <li class="hl feature t-violet rv" data-k="event">
-            <button class="hl-shot" type="button" data-lb="assets/img/highlights/leap-stand.jpg"
-              data-title="Four days on the floor at LEAP 2025"
-              data-cap="LEAP 2025, Riyadh &middot; placeholder caption">
-              <img src="assets/img/highlights/leap-stand.jpg" width="1100" height="825" loading="lazy" decoding="async"
-                alt="Two people standing at the CodemityTech stand at LEAP 2025, one holding a laptop showing the words Let's build">
-              <span class="hl-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
-                  <use href="#i-search" />
-                </svg></span>
-            </button>
-            <div class="hl-meta">
-              <span class="hl-kind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-flag" />
-                </svg>Event</span>
-              <h3>Four days on the floor at LEAP 2025</h3>
-              <p>We took the stand to Riyadh with one thing to prove: the work speaks louder than the pitch. Hundreds of
-                conversations later, we are still following up.</p>
-              <span class="hl-when">February 2025 &middot; Riyadh</span>
-            </div>
-          </li>
-
           <li class="hl t-cyan rv" data-d="1" data-k="event">
             <button class="hl-shot" type="button" data-lb="assets/img/highlights/leap-demo.jpg"
               data-title="Live demos, on the hour" data-cap="LEAP 2025, Riyadh &middot; placeholder caption">
@@ -2125,9 +2023,7 @@
       <div class="ft-top">
         <div class="ft-brand">
           <a class="brand" href="https://codemitytech.com/" aria-label="CodemityTech — home">
-            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-              <use href="#i-logo" />
-            </svg>
+            <span class="ft-logo-mark" aria-hidden="true">C</span>
             <span>
               <span class="brand-name">Codemity</span>
               <span class="brand-tag">CodemityTech.com</span>
@@ -2505,6 +2401,7 @@
           <a href="#">Cookies</a>
         </nav>
       </div>
+      <div class="ft-wordmark" aria-hidden="true">CODEMITY</div>
     </div>
   </footer>
 
@@ -2646,6 +2543,54 @@
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var top = document.getElementById('cmx-top'), cap = top.querySelector('.cmx-cap'), links = document.getElementById('cmx-links'), ind = links.querySelector('.cmx-ind');
+      var items = [].slice.call(links.children).filter(function (e) { return e !== ind });
+      function move(el) { ind.style.opacity = 1; ind.style.width = el.offsetWidth + 'px'; ind.style.transform = 'translateX(' + el.offsetLeft + 'px)' }
+      function act() { return links.querySelector('.on') || items[0] }
+      function setOn(el) { var c = links.querySelector('.on'); if (c === el) return; if (c) c.classList.remove('on'); el.classList.add('on'); move(el) }
+      items.forEach(function (el) { el.addEventListener('mouseenter', function () { move(el) }); el.addEventListener('focus', function () { move(el) }) });
+      links.addEventListener('mouseleave', function () { move(act()) });
+      window.addEventListener('resize', function () { move(act()) });
+      window.addEventListener('load', function () { move(act()) });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { move(act()) });
+      setTimeout(function () { move(act()) }, 80);
+
+      var map = [].slice.call(cap.querySelectorAll('[data-spy]')).map(function (el) { return { el: el, sec: document.getElementById(el.getAttribute('data-spy')) } }).filter(function (m) { return m.sec });
+      function y() { return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0 }
+      function upd() {
+        top.classList.toggle('scrolled', y() > 24);
+        var cur = null, best = -1e9; map.forEach(function (m) { var t = m.sec.getBoundingClientRect().top; if (t < 160 && t > best) { best = t; cur = m } });
+        if (cur) setOn(cur.el);
+      }
+      window.addEventListener('scroll', upd, { passive: true });
+      document.addEventListener('scroll', upd, { passive: true, capture: true });
+      upd();
+
+      var btn = document.getElementById('cmx-dbtn'), panel = document.getElementById('cmx-panel'), t;
+      function dd(o) { panel.classList.toggle('open', o); btn.setAttribute('aria-expanded', o) }
+      btn.addEventListener('click', function () { dd(!panel.classList.contains('open')) });
+      btn.addEventListener('mouseenter', function () { clearTimeout(t); if (matchMedia('(hover:hover)').matches) dd(true) });
+      btn.addEventListener('mouseleave', function () { t = setTimeout(function () { dd(false) }, 140) });
+      panel.addEventListener('mouseenter', function () { clearTimeout(t) });
+      panel.addEventListener('mouseleave', function () { t = setTimeout(function () { dd(false) }, 140) });
+      items.forEach(function (el) { if (el !== btn) el.addEventListener('mouseenter', function () { clearTimeout(t); dd(false) }) });
+      cap.querySelectorAll('.cmx-cta, .cmx-lg').forEach(function (el) { el.addEventListener('mouseenter', function () { clearTimeout(t); dd(false) }) });
+      panel.addEventListener('click', function (e) { if (e.target.closest('a')) dd(false) });
+
+      var bg = document.getElementById('cmx-burger'), sh = document.getElementById('cmx-sheet'), sb = document.getElementById('cmx-sbtn'), ss = document.getElementById('cmx-ssub');
+      function ms(o) { sh.classList.toggle('open', o); bg.classList.toggle('open', o); bg.setAttribute('aria-expanded', o); if (!o && sb && ss) { ss.classList.remove('open'); sb.setAttribute('aria-expanded', 'false') } }
+      bg.addEventListener('click', function () { ms(!sh.classList.contains('open')) });
+      if (sb && ss) sb.addEventListener('click', function () { var o = !ss.classList.contains('open'); ss.classList.toggle('open', o); sb.setAttribute('aria-expanded', o) });
+      sh.addEventListener('click', function (e) { if (e.target.closest('a')) ms(false) });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dd(false); ms(false) } });
+      document.addEventListener('click', function (e) { if (!cap.contains(e.target)) { dd(false); ms(false) } });
+
+      var hero = document.getElementById('hero');
+      if (hero) { requestAnimationFrame(function () { hero.classList.add('play') }) }
+    })();
+  </script>
 </body>
 
 </html>
