@@ -12,8 +12,7 @@
   <meta property="og:description"
     content="AI-powered, blockchain-driven and scalable digital products for startups and enterprises.">
   <meta property="og:type" content="website">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.2 34.6 10.6v18.8L20 37.8 5.4 29.4V10.6z' fill='%238B5CF6'/%3E%3Cpath d='M26.2 14.2a7.4 7.4 0 1 0 0 11.6' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -289,9 +288,7 @@
 
   <header class="cmx-top" id="cmx-top">
     <nav class="cmx-cap" aria-label="Main">
-      <a class="cmx-lg" href="#hero"><svg class="cmx-hex" viewBox="0 0 40 40" aria-hidden="true">
-          <use href="#i-logo" />
-        </svg><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
+      <a class="cmx-lg" href="#hero"><span class="cmx-hex" aria-hidden="true">C</span><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
       <div class="cmx-links" id="cmx-links">
         <span class="cmx-ind" aria-hidden="true"></span>
         <a class="on" href="#hero" data-spy="hero">Home</a>
@@ -353,7 +350,7 @@
         </div></div>
       </div>
       <div class="cmx-rv" style="--n:2"><a class="cmx-row" href="#work" data-spy="work">Work</a></div>
-      <div class="cmx-rv" style="--n:3"><a class="cmx-row" href="products.html" data-spy="products">Products</a></div>
+      <div class="cmx-rv" style="--n:3"><a class="cmx-row" href="#products" data-spy="products">Products</a></div>
       <div class="cmx-rv" style="--n:4"><a class="cmx-row" href="#process" data-spy="process">How We Work</a></div>
       <div class="cmx-rv" style="--n:5"><a class="cmx-row" href="#people" data-spy="people">About Us</a></div>
       <div class="cmx-rv" style="--n:6"><a class="cmx-row" href="#results" data-spy="results">Insights</a></div>
@@ -378,9 +375,18 @@
     <section class="hero" id="hero">
       <div class="wrap hero-center">
         <h1 class="hero-hh">
-          <span class="hero-ln" style="--i:0"><span>We Build<br class="mob-br"> Intelligent</span></span>
-          <span class="hero-ln" style="--i:1"><span><span class="gt">Digital Products</span><br class="mob-br"> That</span></span>
-          <span class="hero-ln" style="--i:2"><span>Drive <span class="gt">Real Impact</span></span></span>
+          <span class="hero-desktop">
+            <span class="hero-ln" style="--i:0"><span>We Build Intelligent</span></span>
+            <span class="hero-ln" style="--i:1"><span><span class="gt">Digital Products</span> That</span></span>
+            <span class="hero-ln" style="--i:2"><span>Drive <span class="gt">Real Impact</span></span></span>
+          </span>
+          <span class="hero-mobile">
+            <span class="hero-ln" style="--i:0"><span>We Build</span></span>
+            <span class="hero-ln" style="--i:1"><span>Intelligent</span></span>
+            <span class="hero-ln" style="--i:2"><span class="gt">Digital Products</span></span>
+            <span class="hero-ln" style="--i:3"><span>That Drive</span></span>
+            <span class="hero-ln" style="--i:4"><span class="gt">Real Impact</span></span>
+          </span>
         </h1>
         <p class="hero-sub">CodemityTech is a team of technology leaders, engineers and designers crafting AI-powered,
           blockchain-driven and scalable digital solutions for startups and enterprises.</p>
@@ -2603,7 +2609,10 @@
         var cur = null;
         mn.querySelectorAll('[data-spy]').forEach(function (el) {
           var s = document.getElementById(el.getAttribute('data-spy'));
-          if (s && s.getBoundingClientRect().top < 160) cur = el;
+          if (s) {
+            var r = s.getBoundingClientRect();
+            if (r.top <= 160 && r.bottom > 0) cur = el;
+          }
         });
         mn.querySelectorAll('.cmx-row').forEach(function (row) {
           row.classList.toggle('cmx-cur', row === cur);
@@ -2642,7 +2651,7 @@
       bu.setAttribute('aria-controls', 'cmx-mn');
       bu.addEventListener('click', function () { set(!isOpen, true); });
 
-      var sol = mn.querySelector('.cmx-sol'), acc = mn.querySelector('.cmx-acc');
+      var sol = mn.querySelector('.cmx-sol'), acc = mn.querySelector('.cmx-acc'), bgc = mn.querySelector('.cmx-bgc');
       if (sol && acc) sol.addEventListener('click', function () {
         var open = sol.getAttribute('aria-expanded') !== 'true';
         sol.setAttribute('aria-expanded', String(open));
@@ -2651,7 +2660,22 @@
       });
 
       mn.addEventListener('click', function (e) {
-        if (e.target.closest('a')) set(false, true);
+        var link = e.target.closest('a');
+        if (!link) return;
+        e.preventDefault();
+        var href = link.getAttribute('href'), navigated = false;
+        function navigate() {
+          if (navigated) return;
+          navigated = true;
+          if (bgc) bgc.removeEventListener('transitionend', onTransitionEnd);
+          window.location.href = href;
+        }
+        function onTransitionEnd(event) {
+          if (event.target === bgc && event.propertyName === 'transform') navigate();
+        }
+        if (bgc) bgc.addEventListener('transitionend', onTransitionEnd);
+        set(false, true);
+        setTimeout(navigate, 220);
       });
 
       document.addEventListener('keydown', function (e) {

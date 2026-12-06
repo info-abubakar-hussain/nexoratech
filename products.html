@@ -12,8 +12,7 @@
   <meta property="og:description"
     content="Explore twelve real digital products shipped across mobile, enterprise, IoT, and gaming by CodemityTech's engineering leadership.">
   <meta property="og:type" content="website">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.2 34.6 10.6v18.8L20 37.8 5.4 29.4V10.6z' fill='%238B5CF6'/%3E%3Cpath d='M26.2 14.2a7.4 7.4 0 1 0 0 11.6' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,9 +255,7 @@
 
   <header class="cmx-top" id="cmx-top">
     <nav class="cmx-cap" aria-label="Main">
-      <a class="cmx-lg" href="index.html#hero"><svg class="cmx-hex" viewBox="0 0 40 40" aria-hidden="true">
-          <use href="#i-logo" />
-        </svg><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
+      <a class="cmx-lg" href="index.html#hero"><span class="cmx-hex" aria-hidden="true">C</span><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
       <div class="cmx-links" id="cmx-links">
         <span class="cmx-ind" aria-hidden="true"></span>
         <a href="index.html#hero">Home</a>
@@ -1032,7 +1029,7 @@
     </div>
   </footer>
 
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <button class="float to-top" id="to-top" type="button" aria-label="Back to top">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
       <use href="#i-arrow-up" />
     </svg>
@@ -1089,7 +1086,10 @@
         var cur = null;
         mn.querySelectorAll('[data-spy]').forEach(function (el) {
           var s = document.getElementById(el.getAttribute('data-spy'));
-          if (s && s.getBoundingClientRect().top < 160) cur = el;
+          if (s) {
+            var r = s.getBoundingClientRect();
+            if (r.top <= 160 && r.bottom > 0) cur = el;
+          }
         });
         mn.querySelectorAll('.cmx-row').forEach(function (row) {
           row.classList.toggle('cmx-cur', row === cur);
@@ -1128,7 +1128,7 @@
       bu.setAttribute('aria-controls', 'cmx-mn');
       bu.addEventListener('click', function () { set(!isOpen, true); });
 
-      var sol = mn.querySelector('.cmx-sol'), acc = mn.querySelector('.cmx-acc');
+      var sol = mn.querySelector('.cmx-sol'), acc = mn.querySelector('.cmx-acc'), bgc = mn.querySelector('.cmx-bgc');
       if (sol && acc) sol.addEventListener('click', function () {
         var open = sol.getAttribute('aria-expanded') !== 'true';
         sol.setAttribute('aria-expanded', String(open));
@@ -1137,7 +1137,22 @@
       });
 
       mn.addEventListener('click', function (e) {
-        if (e.target.closest('a')) set(false, true);
+        var link = e.target.closest('a');
+        if (!link) return;
+        e.preventDefault();
+        var href = link.getAttribute('href'), navigated = false;
+        function navigate() {
+          if (navigated) return;
+          navigated = true;
+          if (bgc) bgc.removeEventListener('transitionend', onTransitionEnd);
+          window.location.href = href;
+        }
+        function onTransitionEnd(event) {
+          if (event.target === bgc && event.propertyName === 'transform') navigate();
+        }
+        if (bgc) bgc.addEventListener('transitionend', onTransitionEnd);
+        set(false, true);
+        setTimeout(navigate, 220);
       });
 
       document.addEventListener('keydown', function (e) {
