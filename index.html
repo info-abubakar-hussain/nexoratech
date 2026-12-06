@@ -12,8 +12,7 @@
   <meta property="og:description"
     content="AI-powered, blockchain-driven and scalable digital products for startups and enterprises.">
   <meta property="og:type" content="website">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.2 34.6 10.6v18.8L20 37.8 5.4 29.4V10.6z' fill='%238B5CF6'/%3E%3Cpath d='M26.2 14.2a7.4 7.4 0 1 0 0 11.6' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -270,11 +269,6 @@
       <path d="M17.4 3.2h3.2l-6.9 7.8L21.8 21h-6.3l-4.9-6.5L4.8 21H1.6l7.4-8.4L2 3.2h6.4l4.6 6.1 4.4-6.1Z"
         fill="currentColor" stroke="none" />
     </symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24">
-      <path
-        d="M12 2.8a8.9 8.9 0 0 0-7.6 13.5L3 21.2l5-1.4A8.9 8.9 0 1 0 12 2.8Zm4.9 12.4c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 0-2.6-.7a10.4 10.4 0 0 1-4.2-3.9c-.5-.9-.8-1.7-.8-2.3 0-.7.4-1.4.9-1.7.2-.2.4-.2.6-.2h.4c.3 0 .4.1.5.5l.8 1.7c.1.2 0 .4-.1.5l-.4.5c-.2.2-.2.3 0 .6.3.5.8 1.1 1.3 1.6.6.5 1 .7 1.4.9.2.1.4 0 .5-.1l.6-.8c.2-.2.3-.2.5-.1l1.6.8c.3.1.4.2.4.4.1.2 0 .6-.2.9Z"
-        fill="currentColor" stroke="none" />
-    </symbol>
     <symbol id="i-dribbble" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9" />
       <path
@@ -294,9 +288,7 @@
 
   <header class="cmx-top" id="cmx-top">
     <nav class="cmx-cap" aria-label="Main">
-      <a class="cmx-lg" href="#hero"><svg class="cmx-hex" viewBox="0 0 40 40" aria-hidden="true">
-          <use href="#i-logo" />
-        </svg><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
+      <a class="cmx-lg" href="#hero"><span class="cmx-hex" aria-hidden="true">C</span><span><b>CODEMITY</b><small class="cmx-sub">CODEMITYTECH.COM</small></span></a>
       <div class="cmx-links" id="cmx-links">
         <span class="cmx-ind" aria-hidden="true"></span>
         <a class="on" href="#hero" data-spy="hero">Home</a>
@@ -336,27 +328,46 @@
             </svg></span><span><b>Product Design</b><small>Research, UX and UI</small></span></a>
       </div>
 
-      <div class="cmx-sheet" id="cmx-sheet">
-        <a href="#hero">Home</a>
-        <button type="button" class="cmx-sbtn" id="cmx-sbtn" aria-expanded="false" aria-controls="cmx-ssub">Solutions
-          <svg class="cmx-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round">
-            <path d="M1.5 3.5l3.5 3.5 3.5-3.5" />
-          </svg></button>
-        <div class="cmx-ssub" id="cmx-ssub">
-          <a href="#didconn">DiDconn <small>Digital identity</small></a>
-          <a href="#highlights">AI &amp; Intelligent Systems <small>Machine learning, automation</small></a>
-          <a href="#didconn">Blockchain &amp; Web3 <small>Identity, contracts, wallets</small></a>
-          <a href="#products">Mobile &amp; Digital Products <small>Cross-platform apps</small></a>
-          <a href="#berks">Enterprise Systems <small>ERP, POS, internal platforms</small></a>
-          <a href="#work">Product Design <small>Research, UX and UI</small></a>
-        </div>
-        <a href="#work">Work</a><a href="#products">Products</a><a href="#process">How We Work</a><a
-          href="#people">About Us</a><a href="#results">Insights</a>
-        <a class="cmx-cta" href="#cta">Start a Project</a>
-      </div>
     </nav>
   </header>
+
+  <nav class="cmx-mn" id="cmx-mn" aria-label="Mobile menu" aria-hidden="true" inert>
+    <div class="cmx-bgc"></div>
+    <div class="cmx-lst">
+      <div class="cmx-rv" style="--n:0"><a class="cmx-row" href="#hero" data-spy="hero">Home</a></div>
+      <div class="cmx-rv" style="--n:1">
+        <button class="cmx-row cmx-sol" type="button" aria-expanded="false" aria-controls="cmx-acc"
+          data-spy="solutions">Solutions <svg class="cmx-cv" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 8l5 5 5-5" />
+          </svg></button>
+        <div class="cmx-acc" id="cmx-acc" inert><div>
+          <a href="#didconn">DiDconn</a>
+          <a href="#highlights">AI &amp; Intelligent Systems</a>
+          <a href="#didconn">Blockchain &amp; Web3</a>
+          <a href="#products">Mobile &amp; Digital Products</a>
+          <a href="#berks">Enterprise Systems</a>
+          <a href="#work">Product Design</a>
+        </div></div>
+      </div>
+      <div class="cmx-rv" style="--n:2"><a class="cmx-row" href="#work" data-spy="work">Work</a></div>
+      <div class="cmx-rv" style="--n:3"><a class="cmx-row" href="#products" data-spy="products">Products</a></div>
+      <div class="cmx-rv" style="--n:4"><a class="cmx-row" href="#process" data-spy="process">How We Work</a></div>
+      <div class="cmx-rv" style="--n:5"><a class="cmx-row" href="#people" data-spy="people">About Us</a></div>
+      <div class="cmx-rv" style="--n:6"><a class="cmx-row" href="#results" data-spy="results">Insights</a></div>
+    </div>
+    <div class="cmx-ft">
+      <a class="cmx-cta cmx-rv" style="--n:8" href="#cta">Start a Project</a>
+      <div class="cmx-rv" style="--n:9">
+        <p class="cmx-mail"><a href="mailto:info@codemitytech.com">info@codemitytech.com</a></p>
+        <div class="cmx-soc">
+          <a href="#" aria-label="CodemityTech on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+          <a href="#" aria-label="CodemityTech on GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" /></svg></a>
+          <a href="https://codemitytech.com/" aria-label="CodemityTech website"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe" /></svg></a>
+          <a href="#" aria-label="CodemityTech on X"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x" /></svg></a>
+        </div>
+      </div>
+    </div>
+  </nav>
 
   <main id="main">
 
@@ -364,9 +375,18 @@
     <section class="hero" id="hero">
       <div class="wrap hero-center">
         <h1 class="hero-hh">
-          <span class="hero-ln" style="--i:0"><span>We Build Intelligent</span></span>
-          <span class="hero-ln" style="--i:1"><span><span class="gt">Digital Products</span> That</span></span>
-          <span class="hero-ln" style="--i:2"><span>Drive <span class="gt">Real Impact</span></span></span>
+          <span class="hero-desktop">
+            <span class="hero-ln" style="--i:0"><span>We Build Intelligent</span></span>
+            <span class="hero-ln" style="--i:1"><span><span class="gt">Digital Products</span> That</span></span>
+            <span class="hero-ln" style="--i:2"><span>Drive <span class="gt">Real Impact</span></span></span>
+          </span>
+          <span class="hero-mobile">
+            <span class="hero-ln" style="--i:0"><span>We Build</span></span>
+            <span class="hero-ln" style="--i:1"><span>Intelligent</span></span>
+            <span class="hero-ln" style="--i:2"><span class="gt">Digital Products</span></span>
+            <span class="hero-ln" style="--i:3"><span>That Drive</span></span>
+            <span class="hero-ln" style="--i:4"><span class="gt">Real Impact</span></span>
+          </span>
         </h1>
         <p class="hero-sub">CodemityTech is a team of technology leaders, engineers and designers crafting AI-powered,
           blockchain-driven and scalable digital solutions for startups and enterprises.</p>
@@ -2410,13 +2430,6 @@
       <use href="#i-arrow-up" />
     </svg>
   </a>
-  <!-- replace with https://wa.me/<full number> once the real line is live -->
-  <a class="float wa" href="#cta" aria-label="Chat with us on WhatsApp">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-      <use href="#i-whatsapp" />
-    </svg>
-  </a>
-
   <!-- lightbox: one instance, reused. Empty until a highlight photo is opened. -->
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Highlight photo" hidden>
     <button class="lb-btn lb-x" type="button" id="lb-x" aria-label="Close">
@@ -2579,16 +2592,118 @@
       cap.querySelectorAll('.cmx-cta, .cmx-lg').forEach(function (el) { el.addEventListener('mouseenter', function () { clearTimeout(t); dd(false) }) });
       panel.addEventListener('click', function (e) { if (e.target.closest('a')) dd(false) });
 
-      var bg = document.getElementById('cmx-burger'), sh = document.getElementById('cmx-sheet'), sb = document.getElementById('cmx-sbtn'), ss = document.getElementById('cmx-ssub');
-      function ms(o) { sh.classList.toggle('open', o); bg.classList.toggle('open', o); bg.setAttribute('aria-expanded', o); if (!o && sb && ss) { ss.classList.remove('open'); sb.setAttribute('aria-expanded', 'false') } }
-      bg.addEventListener('click', function () { ms(!sh.classList.contains('open')) });
-      if (sb && ss) sb.addEventListener('click', function () { var o = !ss.classList.contains('open'); ss.classList.toggle('open', o); sb.setAttribute('aria-expanded', o) });
-      sh.addEventListener('click', function (e) { if (e.target.closest('a')) ms(false) });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dd(false); ms(false) } });
-      document.addEventListener('click', function (e) { if (!cap.contains(e.target)) { dd(false); ms(false) } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dd(false) });
+      document.addEventListener('click', function (e) { if (!cap.contains(e.target)) dd(false) });
 
       var hero = document.getElementById('hero');
       if (hero) { requestAnimationFrame(function () { hero.classList.add('play') }) }
+    })();
+  </script>
+  <script>
+    (function () {
+      var mn = document.getElementById('cmx-mn'), bu = document.querySelector('.cmx-burger'), hd = document.querySelector('.cmx-top'), html = document.documentElement;
+      if (!mn || !bu || !hd) return;
+      var mq = matchMedia('(max-width:1020px)'), isOpen = false;
+
+      function current() {
+        var cur = null;
+        mn.querySelectorAll('[data-spy]').forEach(function (el) {
+          var s = document.getElementById(el.getAttribute('data-spy'));
+          if (s) {
+            var r = s.getBoundingClientRect();
+            if (r.top <= 160 && r.bottom > 0) cur = el;
+          }
+        });
+        mn.querySelectorAll('.cmx-row').forEach(function (row) {
+          row.classList.toggle('cmx-cur', row === cur);
+        });
+      }
+
+      function set(open, user) {
+        if (open === isOpen) return;
+        isOpen = open;
+        if (open) current();
+        mn.classList.toggle('cmx-on', open);
+        hd.classList.toggle('cmx-open', open);
+        html.classList.toggle('cmx-lock', open);
+        bu.classList.toggle('open', open);
+        mn.setAttribute('aria-hidden', String(!open));
+        mn.inert = !open;
+        bu.setAttribute('aria-expanded', String(open));
+        bu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (!open && sol && acc) {
+          sol.setAttribute('aria-expanded', 'false');
+          acc.inert = true;
+          acc.classList.remove('cmx-open');
+        }
+        if (open) {
+          if (user) setTimeout(function () {
+            if (!isOpen) return;
+            var first = mn.querySelector('a,button');
+            if (first) first.focus({ preventScroll: true });
+          }, 80);
+        } else if (user) {
+          bu.focus({ preventScroll: true });
+        }
+      }
+
+      bu.setAttribute('aria-label', 'Open menu');
+      bu.setAttribute('aria-controls', 'cmx-mn');
+      bu.addEventListener('click', function () { set(!isOpen, true); });
+
+      var sol = mn.querySelector('.cmx-sol'), acc = mn.querySelector('.cmx-acc'), bgc = mn.querySelector('.cmx-bgc');
+      if (sol && acc) sol.addEventListener('click', function () {
+        var open = sol.getAttribute('aria-expanded') !== 'true';
+        sol.setAttribute('aria-expanded', String(open));
+        acc.inert = !open;
+        acc.classList.toggle('cmx-open', open);
+      });
+
+      mn.addEventListener('click', function (e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+        e.preventDefault();
+        var href = link.getAttribute('href'), navigated = false;
+        function navigate() {
+          if (navigated) return;
+          navigated = true;
+          if (bgc) bgc.removeEventListener('transitionend', onTransitionEnd);
+          window.location.href = href;
+        }
+        function onTransitionEnd(event) {
+          if (event.target === bgc && event.propertyName === 'transform') navigate();
+        }
+        if (bgc) bgc.addEventListener('transitionend', onTransitionEnd);
+        set(false, true);
+        setTimeout(navigate, 220);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) {
+          set(false, true);
+          return;
+        }
+        if (e.key !== 'Tab' || !isOpen) return;
+        var focusable = [].slice.call(mn.querySelectorAll('a[href], button:not([disabled])')).filter(function (el) {
+          return !el.closest('[inert]') && el.getClientRects().length;
+        });
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !mn.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !mn.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (isOpen && !mq.matches) set(false, false);
+      });
+      if (mq.addEventListener) mq.addEventListener('change', function (e) { if (!e.matches) set(false, false); });
+      else mq.addListener(function (e) { if (!e.matches) set(false, false); });
+      mn.inert = true;
     })();
   </script>
 </body>
