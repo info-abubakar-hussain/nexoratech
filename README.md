@@ -71,7 +71,7 @@ invented. The same list lives in a comment at the top of `index.html`.
 |---|------|-------|
 | 1 | Brand name **CodemityTech** | header, footer, `<title>`, `og:` meta, inline SVG favicon |
 | 2 | **hello@codemitytech.com** | CTA buttons (two `mailto:` links) and the footer contact list |
-| 3 | **+966 50 XXX.XXXX** | footer contact list — kept as plain text, not a `tel:` link, because it is not a real number. The floating WhatsApp button points at `#cta` for the same reason; swap it for `https://wa.me/<full number>` |
+| 3 | **+966 50 XXX.XXXX** | footer contact list — kept as plain text, not a `tel:` link, because it is not a real number. |
 | 4 | **Riyadh, Saudi Arabia** | footer contact list, and the dot on the little dotted world map |
 | 5 | **© 2024** | footer bottom bar |
 | 6 | Stats **100+ / 95%** | hero. Nothing in the CVs verifies these two, so they were left as-is. `8+ Countries Served` was changed to `5 Countries Delivered In` because the page contradicted itself — the leadership card below it lists the countries, and there are five. The number lives twice: in `data-count` (what the count-up animates to) and as the text inside the span (what shows with JS off). Change both |
